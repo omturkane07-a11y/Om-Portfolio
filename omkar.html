@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turkane Om Sandeep | Dynamic Portfolio</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Reset & Dynamic CSS Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* DEFAULT DARK THEME (Black/Navy) */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-hover: rgba(51, 65, 85, 0.8);
+            --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --accent-glow: rgba(56, 189, 248, 0.6);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --nav-bg: rgba(11, 15, 25, 0.85);
+            --tag-bg: rgba(56, 189, 248, 0.1);
+            --tag-text: #38bdf8;
+            --circle-bg: rgba(15, 23, 42, 0.9);
+            --circle-border: #38bdf8;
+            --circle-glow-color: rgba(56, 189, 248, 0.8);
+        }
+
+        /* LIGHT THEME (White/Bright) */
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-hover: #ffffff;
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            --accent-glow: rgba(2, 132, 199, 0.25);
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --nav-bg: rgba(241, 245, 249, 0.85);
+            --tag-bg: rgba(2, 132, 199, 0.1);
+            --tag-text: #0284c7;
+            --circle-bg: rgba(255, 255, 255, 0.9);
+            --circle-border: #0284c7;
+            --circle-glow-color: rgba(2, 132, 199, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 🔄 MULTI-RING ORBITAL PRELOADER STYLES */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        /* Container for overlapping circles */
+        .multi-spinner {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Outer Large Circle */
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+
+        .ring-1 {
+            width: 100%;
+            height: 100%;
+            border-top: 3px solid #38bdf8;
+            border-right: 3px solid rgba(56, 189, 248, 0.2);
+            animation: spinClockwise 1.8s linear infinite;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Middle Circle */
+        .ring-2 {
+            width: 70%;
+            height: 70%;
+            border-bottom: 3px solid #818cf8;
+            border-left: 3px solid rgba(129, 140, 248, 0.2);
+            animation: spinCounterClockwise 1.2s linear infinite;
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.4);
+        }
+
+        /* Inner Small Circle */
+        .ring-3 {
+            width: 40%;
+            height: 40%;
+            border-top: 3px solid #c084fc;
+            animation: spinClockwise 0.8s linear infinite;
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.6);
+        }
+
+        .loader-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            animation: pulseText 1.5s ease-in-out infinite alternate;
+        }
+
+        /* Rotation Keyframes */
+        @keyframes spinClockwise {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinCounterClockwise {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes pulseText {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        a {
+            color: var(--tag-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+           
+            }
+            to {
+                opacity: 1;
+                
+            }
+        }
+
+        @keyframes neonBluePulse {
+            0% {
+                box-shadow: 0 0 15px var(--circle-glow-color), 0 0 30px var(--circle-glow-color);
+                border-color: var(--circle-border);
+            }
+            50% {
+                box-shadow: 0 0 30px var(--circle-glow-color), 0 0 60px var(--circle-glow-color);
+                border-color: #0e1128;
+            }
+            100% {
+                box-shadow: 0 0 15px var(--circle-glow-color), 0 0 30px var(--circle-glow-color);
+                border-color: var(--circle-border);
+            }
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Light/Dark Toggle Switch Button */
+        .theme-toggle-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+            border-color: var(--tag-text);
+        }
+
+        /* HERO SECTION */
+        #hero {
+            padding: 1.5rem 0 4rem;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 2;
+            text-align: left;
+        }
+
+        .profile-circle-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-circle {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background-color: var(--circle-bg);
+            border: 4px solid var(--circle-border);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: neonBluePulse 2.5s infinite ease-in-out;
+            transition: all 0.4s ease;
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero-text h2 {
+            font-size: 1.3rem;
+            color: var(--text-sub);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .objective {
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            color: var(--text-sub);
+            font-size: 1.05rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-contact {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-contact:hover {
+            background: var(--primary-gradient);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        .btn-resume {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-resume:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        /* SECTION COMMON STYLES */
+        section {
+            padding: 3.5rem 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50%;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--card-hover);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 15px var(--accent-glow);
+        }
+
+        .card h3 { margin-bottom: 0.6rem; font-size: 1.2rem; }
+        .card p, .card ul { color: var(--text-sub); font-size: 0.95rem; }
+        .card ul { list-style-type: disc; padding-left: 1.2rem; margin-top: 0.8rem; }
+
+        .skills-category { margin-bottom: 1.5rem; }
+        .skills-category h4 { color: var(--text-main); margin-bottom: 0.8rem; font-size: 1rem; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tag { background: var(--tag-bg); color: var(--tag-text); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; border: 1px solid var(--border-color); }
+        .tag:hover { background: var(--primary-gradient); color: #fff; transform: scale(1.08); cursor: pointer; }
+        .list-inline { display: flex; flex-wrap: wrap; gap: 0.8rem; list-style: none; }
+        .list-inline li { background: var(--card-bg); padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--border-color); font-size: 0.9rem; }
+        .list-inline li:hover { border-color: var(--tag-text); transform: translateY(-3px); }
+
+        /* Footer */
+        footer { padding: 2.5rem 0; text-align: center; border-top: 1px solid var(--border-color); color: var(--text-sub); font-size: 0.9rem; margin-top: 2rem; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .hero-layout { flex-direction: column-reverse; text-align: center; gap: 2rem;}
+            .hero-text { text-align: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .objective { margin: 0 auto 2.5rem; }
+            .contact-info { justify-content: center; }
+            .profile-circle { width: 260px; height: 260px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .profile-circle { width: 220px; height: 220px; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .btn-contact { width: 100%; max-width: 300px; text-align: center; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- 🔄 TRIPLE RING ANIMATED PRELOADER -->
+    <div id="preloader">
+        <div class="multi-spinner">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+        </div>
+        <div class="loader-text">Loading Portfolio...</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Om Sandeep Turkane</div>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#education">Education</a></li>
+                        <li><a href="#internship">Internship</a></li>
+                        <li><a href="#certifications">Certifications</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                    </ul>
+                    <button class="theme-toggle-btn" id="themeToggle">
+                        <span id="themeIcon">💡</span> <span id="themeText"></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section id="about">
+            <div id="hero">
+                <div class="hero-layout">
+                    
+                    <div class="hero-text">
+                        <h1>Hi, I'm <span class="gradient-text">Turkane Om Sandeep</span></h1>
+                        <h2>BCA Student Specializing in Cognitive Systems</h2>
+                        <p class="objective">
+                            Motivated first-year BCA student seeking opportunities to develop skills in programming, problem-solving, and emerging technologies like AI, while contributing effectively to organizational goals.
+                        </p>
+                        <div class="contact-info">
+                            <span class="btn-contact">📍 Kopargaon, Ahmednagar</span>
+                            <a href="tel:+917558251174" class="btn-contact">📞 +91 7558251174</a>
+                            <a href="mailto:omturkane07@gmail.com" class="btn-contact">✉️ omturkane07@gmail.com</a>
+                            <a href="https://www.linkedin.com/in/o-eturkan-5113b1037" target="_blank" class="btn-contact">🔗 LinkedIn</a>
+                            <a href="https://github.com/omturkane0-a11y" target="_blank" class="btn-contact">💻 GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="profile-circle-container">
+                        <div class="profile-circle">
+                            <div class="profile-circle-container">
+    <div class="profile-circle">
+        <img src="profile.jpeg" alt="Turkane Om Sandeep">
+    </div>
+</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="card">
+                <div class="skills-category">
+                    <h4>Programming Languages</h4>
+                    <div class="skill-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Java</span>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h4>Frontend Development</h4>
+                    <div class="skill-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">javascript</span>
+                        <span class="tag">React.js</span>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h4>Backend & Web Technologies</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">RESTful APIs</span>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h4>Databases</h4>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Oracle</span>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h4>Tools & Productivity</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Git</span>
+                        <span class="tag">Github</span>
+                        <span class="tag">VS Code</span>
+                        <span class="tag">MS PowerPoint</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="grid">
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 class="gradient-text">GET SET GOOO</h3>
+                        <p><strong>2D Educational Game</strong></p>
+                        <p style="margin-top: 0.5rem; margin-bottom: 1.2rem;">Developed a 2D educational game focused on student learning based on concepts of rockets, satellites, and space science.</p>
+                    </div>
+                    <div>
+                        <a href="https://get-set-gooo.github.io/GET-SET-GOOO-/" target="_blank" class="btn-contact" style="display: inline-block; font-size: 0.85rem; padding: 0.5rem 1rem;">
+                            🚀 Live Project
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="gradient-text">Structured Web Design</h3>
+                    <p><strong>Web Development Project</strong></p>
+                    <p style="margin-top: 0.5rem;">Developed a clean HTML webpage showcasing responsive layout structured content presentation standards.</p>
+                </div>
+                <div class="card">
+                    <h3 class="gradient-text">TracePaper &ndash; Secure Examination Paper Management System</h3>
+                    <ul>
+                        <li>Developed a secure platform to prevent examination question paper leaks.</li>
+                        <li>Implemented role-based access control and secure paper workflows.</li>
+                        <li>Integrated hardware-based monitoring using ESP32 sensors.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internship -->
+        <section id="internship">
+            <h2 class="section-title">Internship</h2>
+            <div class="card">
+                <h3 class="gradient-text">CodeAlpha &ndash; Web Development Internship</h3>
+                <ul>
+                    <li>Successfully completed a Web Development Internship at CodeAlpha.</li>
+                    <li>Worked on practical web development tasks and projects.</li>
+                    <li>Gained hands-on experience in frontend development using HTML, CSS, and JavaScript.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifications">
+            <h2 class="section-title">Certifications</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3 class="gradient-text">HackerRank &ndash; Problem Solving (Intermediate)</h3>
+                    <ul>
+                        <li>Successfully completed the intermediate-level Problem Solving certification.</li>
+                        <li>Demonstrated programming and problem-solving skills.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="gradient-text">Basics of Data Structures and Algorithms</h3>
+                    <ul>
+                        <li>Completed certification in Data Structures and Algorithms.</li>
+                        <li>Covered arrays, linked lists, pointers, and time complexity.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2 class="section-title">Academic Qualifications</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p><em>Cognitive Systems Specialization</em></p>
+                    <p><strong>Sanjivani University, Kopargaon</strong></p>
+                    <p style="margin-top: 0.5rem;" class="gradient-text">2025 – Present</p>
+                </div>
+                <div class="card">
+                    <h3>HSC (12th Grade)</h3>
+                    <p><strong>S. S. G. M. College Kopargaon</strong></p>
+                    <p>Affiliated with SPPU Pune</p>
+                    <p style="margin-top: 0.5rem;" class="gradient-text">Passout: 2025</p>
+                </div>
+                <div class="card">
+                    <h3>SSC (10th Grade)</h3>
+                    <p><strong>Sanjivani English Medium School</strong></p>
+                    <p>Sahajanandnagar</p>
+                    <p style="margin-top: 0.5rem;" class="gradient-text">Passout: 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📄 DOWNLOAD RESUME BUTTON SECTION -->
+        <section id="resume" style="text-align: center; padding: 2rem 0;">
+            <a href="omkarressume1.docx" download="omkarressume1.docx" class="btn-contact btn-resume" style="font-size: 1.05rem; padding: 0.85rem 2.2rem; display: inline-block;">
+                📄 Download Resume
+            </a>
+        </section>
+
+        <!-- Positions of Responsibility -->
+        <section id="experience">
+            <h2 class="section-title">Positions of Responsibility</h2>
+            <div class="card">
+                <h3 class="gradient-text">Student Ambassador – LetsUpgrade</h3>
+                <p><em>Oct 2025 – Jan 2026</em></p>
+                <ul>
+                    <li>Promoted tech programs and increased student engagement across technical communities.</li>
+                    <li>Coordinated with peers effectively to drive higher participation in events and workshops.</li>
+                    <li>Developed strong communication, public outreach, and leadership skills.</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 class="gradient-text">General Secretary - BCA/MCA Department</h3>
+                <ul>
+                    <li>Coordinated departmental activities and communicated student concerns effectively.</li>
+                    <li>Supported the planning and execution of academic events and student initiatives.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Strengths & Languages -->
+        <section>
+            <h2 class="section-title">Strengths & Languages</h2>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 1rem;">Key Strengths</h4>
+                <ul class="list-inline">
+                    <li>⚡ Quick learner & adaptable</li>
+                    <li>🧠 Problem solving & logical thinking</li>
+                    <li>💬 Good communication skills</li>
+                    <li>🤝 Teamwork & collaboration</li>
+                    <li>🎯 Self-motivated & disciplined</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">Languages Spoken</h4>
+                <ul class="list-inline">
+                    <li>🌐 English</li>
+                    <li>🌐 Hindi</li>
+                    <li>🌐 Marathi</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; Turkane Om Sandeep. Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Theme Switching & Preloader -->
+    <script>
+        // 🔄 PRELOADER LOGIC
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('loader-hidden');
+            }, 600);
+        });
+
+        // 💡 THEME TOGGLE LOGIC
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const body = document.body;
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = '';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '💡';
+                themeText.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
